@@ -1,0 +1,302 @@
+<div class="dashboard-layout">
+  <!-- Barra Lateral (Sidebar) -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <a routerLink="/" class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+        </div>
+        <span class="brand-name">Doenças Raras<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="menu-group">
+        <span class="menu-label">MENU PRINCIPAL</span>
+        <ul class="menu-list">
+          <li>
+            <a routerLink="/pagina-do-usuario" routerLinkActive="active" class="menu-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>Usuários</span>
+            </a>
+          </li>
+          <li>
+            <a routerLink="/" class="menu-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              <span>Visão geral</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="menu-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Equipes</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" class="menu-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Atividades</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="menu-group">
+        <span class="menu-label">CONFIGURAÇÕES</span>
+        <ul class="menu-list">
+          <li>
+            <a href="javascript:void(0)" class="menu-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Preferências</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Rodapé da Barra Lateral -->
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <h5>Precisa de ajuda?</h5>
+        <p>Acesse nossa central de ajuda para tirar suas dúvidas.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Área Principal Direita -->
+  <div class="main-wrapper">
+    <!-- Barra Superior (Topbar) -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span class="crumb-muted">Painel</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-strong">Usuários</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-strong">Perfil</span>
+      </div>
+    </header>
+
+    <!-- Conteúdo do Perfil -->
+    <main class="content-area">
+      <span class="section-kicker">USUÁRIOS / PERFIL</span>
+
+      <!-- Cabeçalho do Perfil -->
+      <div class="profile-header">
+        <div class="profile-identity">
+          <div class="avatar-large">{{ iniciaisUsuario() }}</div>
+          <div>
+            <div class="name-row">
+              <h1>{{ usuario()?.nomeCompleto || '—' }}</h1>
+
+              @if (usuario()?.status === 'ativo') {
+                <span class="status-badge">
+                  <span class="status-dot"></span>
+                  Ativo
+                </span>
+              } @else if (usuario()?.status === 'inativo') {
+                <span class="status-badge status-inactive">
+                  <span class="status-dot"></span>
+                  Inativo
+                </span>
+              } @else if (usuario()?.status === 'pendente') {
+                <span class="status-badge status-pending">
+                  <span class="status-dot"></span>
+                  Pendente
+                </span>
+              }
+            </div>
+
+            <p class="role-subtitle">
+              {{ usuario()?.cargo || '—' }}
+              @if (usuario()?.equipe) {
+                · {{ usuario()?.equipe }}
+              }
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <a routerLink="/" class="btn-outline">← Voltar</a>
+          <button type="button" class="btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Editar usuário</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas de Navegação -->
+      <div class="tabs-bar">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="abaAtiva() === 'visao-geral'"
+          (click)="selecionarAba('visao-geral')"
+        >
+          Visão geral
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="abaAtiva() === 'acessos'"
+          (click)="selecionarAba('acessos')"
+        >
+          Acessos
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="abaAtiva() === 'atividade'"
+          (click)="selecionarAba('atividade')"
+        >
+          Atividade
+        </button>
+      </div>
+
+      <!-- Grid de Cartões -->
+      <div class="cards-layout">
+        <!-- Coluna Esquerda (Informações + Permissões) -->
+        <div class="left-column">
+          <!-- Cartão Informações do Usuário -->
+          <section class="card">
+            <h2 class="card-title">Informações do usuário</h2>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Nome completo</span>
+                <span class="info-value">{{ usuario()?.nomeCompleto || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">E-mail corporativo</span>
+                <span class="info-value">{{ usuario()?.email || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Cargo</span>
+                <span class="info-value">{{ usuario()?.cargo || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Equipe</span>
+                <span class="info-value">{{ usuario()?.equipe || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Telefone</span>
+                <span class="info-value">{{ usuario()?.telefone || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Localização</span>
+                <span class="info-value">{{ usuario()?.localizacao || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Data de cadastro</span>
+                <span class="info-value">{{ usuario()?.dataCadastro || '—' }}</span>
+              </div>
+
+              <div class="info-item">
+                <span class="info-label">Último acesso</span>
+                <span class="info-value">{{ usuario()?.ultimoAcesso || '—' }}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cartão Permissões de Acesso -->
+          <section class="card">
+            <h2 class="card-title">Permissões de acesso</h2>
+
+            <div class="permissions-list">
+              <div class="permission-row">
+                <span class="perm-label">Perfil atribuído</span>
+                <span class="perm-value">{{ usuario()?.perfilAcesso || '—' }}</span>
+              </div>
+
+              <div class="permission-row">
+                <span class="perm-label">Acesso ao painel</span>
+                @if (usuario()?.acessoPainelPermitido === true) {
+                  <span class="perm-value perm-green">Permitido</span>
+                } @else if (usuario()?.acessoPainelPermitido === false) {
+                  <span class="perm-value perm-denied">Bloqueado</span>
+                } @else {
+                  <span class="perm-value">—</span>
+                }
+              </div>
+
+              <div class="permission-row">
+                <span class="perm-label">Autenticação em duas etapas</span>
+                @if (usuario()?.autenticacaoDuasEtapas === true) {
+                  <span class="perm-value">Ativada</span>
+                } @else if (usuario()?.autenticacaoDuasEtapas === false) {
+                  <span class="perm-value">Desativada</span>
+                } @else {
+                  <span class="perm-value">—</span>
+                }
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Coluna Direita (Atividade Recente) -->
+        <div class="right-column">
+          <section class="card activity-card">
+            <h2 class="card-title">Atividade recente</h2>
+
+            @if (atividades().length > 0) {
+              <div class="timeline">
+                @for (item of atividades(); track item.id) {
+                  <div class="timeline-item">
+                    <div
+                      class="timeline-marker"
+                      [class.marker-pink]="item.cor === 'pink'"
+                      [class.marker-purple]="item.cor === 'purple'"
+                      [class.marker-green]="item.cor === 'green'"
+                    >
+                      <span></span>
+                    </div>
+                    <div class="timeline-content">
+                      <p class="timeline-title">{{ item.titulo }}</p>
+                      <span class="timeline-time">{{ item.horario }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="empty-state">Nenhuma atividade carregada no momento.</p>
+            }
+
+            <button type="button" class="btn-soft-pink">
+              Ver todas as atividades →
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

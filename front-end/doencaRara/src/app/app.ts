@@ -1,14 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { TelaInicial } from './tela-inicial/tela-inicial';
+import { Component, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { Navbar } from './navbar/navbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TelaInicial, Navbar],
+  standalone: true,
+  imports: [RouterOutlet, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('doencaRara');
+  private router = inject(Router);
+
+  isHome(): boolean {
+    const url = this.router.url.split('?')[0];
+    return url === '/' || url === '';
+  }
 }
