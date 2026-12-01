@@ -6,9 +6,9 @@ import { App } from './app';
 // import { Home } from './home/home';
 
 export const routes: Routes = [
-   { path: '', component: App },
+   { path: '**', redirectTo: 'App' },
   { path: 'pagina-do-usuario', component: PaginaDoUsuario },
   { path: 'tela-inicial', component: TelaInicial },
   { path: 'cadastro', component: Cadastro },
-  { path: '**', redirectTo: 'tela-inicial' }
+ 
 ];
