@@ -1,0 +1,169 @@
+<div class="pagina-container">
+  <main class="conteudo-principal">
+    <section class="cartao-cadastro">
+      <header class="marca-header">
+        <a routerLink="/" class="marca-link">
+          <div class="marca-icone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2C12.3 7.5 16.5 11.7 22 12C16.5 12.3 12.3 16.5 12 22C11.7 16.5 7.5 12.3 2 12C7.5 11.7 11.7 7.5 12 2Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </div>
+          <span class="marca-nome">Doenças Raras</span>
+        </a>
+      </header>
+
+      <div class="boas-vindas">
+        <span class="etiqueta">CRIAR CONTA</span>
+        <h1 class="titulo">Cadastro</h1>
+        <p class="subtitulo">Preenche os teus dados para registar o utilizador na plataforma.</p>
+      </div>
+
+      @if (enviado()) {
+        <div class="aviso-sucesso">
+          Dados prontos para envio com os campos da tabela de utilizador.
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submeter()" class="formulario-cadastro" novalidate>
+        <div class="campo-grupo">
+          <label for="nome">Nome</label>
+          <input
+            id="nome"
+            type="text"
+            formControlName="nome"
+            maxlength="45"
+            placeholder="Nome completo"
+          />
+          @if (form.controls.nome.touched && form.controls.nome.invalid) {
+            <span class="erro-campo">O campo nome é obrigatório (até 45 caracteres).</span>
+          }
+        </div>
+
+        <div class="campo-grupo">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            maxlength="45"
+            placeholder="voce@exemplo.com"
+          />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <span class="erro-campo">Informa um e-mail válido (até 45 caracteres).</span>
+          }
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo-grupo">
+            <label for="cpf">CPF</label>
+            <input
+              id="cpf"
+              type="text"
+              formControlName="cpf"
+              maxlength="45"
+              placeholder="000.000.000-00"
+            />
+            @if (form.controls.cpf.touched && form.controls.cpf.invalid) {
+              <span class="erro-campo">O CPF é obrigatório.</span>
+            }
+          </div>
+
+          <div class="campo-grupo">
+            <label for="crm">CRM (opcional)</label>
+            <input
+              id="crm"
+              type="text"
+              formControlName="crm"
+              maxlength="45"
+              placeholder="CRM/UF"
+            />
+          </div>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="telelfone">Telefone</label>
+          <input
+            id="telelfone"
+            type="tel"
+            formControlName="telelfone"
+            maxlength="45"
+            placeholder="(00) 00000-0000"
+          />
+          @if (form.controls.telelfone.touched && form.controls.telelfone.invalid) {
+            <span class="erro-campo">O telefone é obrigatório.</span>
+          }
+        </div>
+
+        <div class="campo-grupo">
+          <label for="senha">Senha</label>
+          <div class="input-senha-box">
+            <input
+              id="senha"
+              [type]="mostrarSenha() ? 'text' : 'password'"
+              formControlName="senha"
+              maxlength="450"
+              placeholder="Cria uma senha"
+            />
+            <button type="button" class="btn-olho" (click)="alternarSenha()" aria-label="Mostrar ou ocultar senha">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C96A6" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          @if (form.controls.senha.touched && form.controls.senha.invalid) {
+            <span class="erro-campo">A senha deve ter pelo menos 6 caracteres.</span>
+          }
+        </div>
+
+        <div class="campo-grupo">
+          <label for="confirmarSenha">Confirmar senha</label>
+          <div class="input-senha-box">
+            <input
+              id="confirmarSenha"
+              [type]="mostrarConfirmarSenha() ? 'text' : 'password'"
+              formControlName="confirmarSenha"
+              maxlength="450"
+              placeholder="Repete a senha"
+            />
+            <button
+              type="button"
+              class="btn-olho"
+              (click)="alternarConfirmarSenha()"
+              aria-label="Mostrar ou ocultar confirmação de senha"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C96A6" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          @if (form.controls.confirmarSenha.touched && form.hasError('senhasDiferentes')) {
+            <span class="erro-campo">As senhas não coincidem.</span>
+          }
+        </div>
+
+        <label class="checkbox-item">
+          <input type="checkbox" formControlName="aceitaTermos" />
+          <span>Concordo com os termos de uso e política de privacidade.</span>
+        </label>
+        @if (form.controls.aceitaTermos.touched && form.controls.aceitaTermos.invalid) {
+          <span class="erro-campo">É necessário aceitar os termos para concluir o cadastro.</span>
+        }
+
+        <button type="submit" class="btn-cadastrar">
+          <span>Criar conta</span>
+          <span class="icone-seta">→</span>
+        </button>
+      </form>
+
+      <footer class="rodape-login">
+        <span>Já tens conta?</span>
+        <a routerLink="/tela-inicial" class="link-rosa">Acessar</a>
+      </footer>
+    </section>
+  </main>
+</div>

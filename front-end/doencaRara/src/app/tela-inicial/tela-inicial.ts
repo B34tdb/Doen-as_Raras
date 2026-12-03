@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink} from '@angular/router';
+
+
 
 @Component({
   selector: 'app-tela-inicial',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './tela-inicial.html',
   styleUrl: './tela-inicial.css'
 })

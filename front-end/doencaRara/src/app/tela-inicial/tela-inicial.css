@@ -1,6 +1,7 @@
 :host {
   display: block;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  :host { display: block; }
 }
 
 .pagina-container {
