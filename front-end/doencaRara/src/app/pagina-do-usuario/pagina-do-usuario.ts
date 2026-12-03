@@ -1,6 +1,7 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component,inject, output, computed, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 export interface UsuarioPerfil {
   id: string;
@@ -42,7 +43,10 @@ export class PaginaDoUsuario {
   usuario = input<UsuarioPerfil | null>(null);
   usuarioLogado = input<UsuarioLogadoResumo | null>(null);
   atividades = input<AtividadeUsuario[]>([]);
+private router = inject(Router);
 
+aoExcluirConta = output<void>();
+popupExclusaoAberto = signal(false);
   abaAtiva = signal<'visao-geral' | 'acessos' | 'atividade'>('visao-geral');
 
   iniciaisUsuario = computed(() => {
@@ -66,4 +70,24 @@ export class PaginaDoUsuario {
     if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
+
+
+
+// Dentro da classe PaginaDoUsuario:
+
+
+abrirPopupExclusao(): void {
+  this.popupExclusaoAberto.set(true);
+}
+
+fecharPopupExclusao(): void {
+  this.popupExclusaoAberto.set(false);
+}
+
+confirmarExclusao(): void {
+  this.aoExcluirConta.emit();
+  this.popupExclusaoAberto.set(false);
+  this.router.navigate(['/tela-inicial']);
+} 
+
 }

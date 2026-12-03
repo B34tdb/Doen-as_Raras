@@ -146,6 +146,16 @@
             </svg>
             <span>Editar usuário</span>
           </button>
+          <button type="button" class="btn-danger" (click)="abrirPopupExclusao()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </svg>
+            <span>Excluir conta</span>
+          </button>
         </div>
       </div>
 
@@ -299,4 +309,25 @@
       </div>
     </main>
   </div>
+
+  <!-- Pop-up de Confirmação de Exclusão -->
+  @if (popupExclusaoAberto()) {
+    <div class="modal-backdrop" (click)="fecharPopupExclusao()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <h3 class="modal-title">Excluir conta</h3>
+        <p class="modal-message">
+          Tem certeza de que deseja excluir esta conta? Essa ação não poderá ser desfeita.
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" (click)="fecharPopupExclusao()">
+            Cancelar
+          </button>
+          <button type="button" class="btn-danger" (click)="confirmarExclusao()">
+            Sim, excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 </div>
