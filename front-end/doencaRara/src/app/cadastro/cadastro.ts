@@ -71,16 +71,17 @@ export class Cadastro {
 
     this.carregando.set(true);
 
-    this.api.criar(payload).subscribe({
-      next: () => {
-        this.carregando.set(false);
-        this.enviado.set(true);
-        this.router.navigate(['/tela-inicial']);
-      },
-      error: (err: HttpErrorResponse) => {
-        this.carregando.set(false);
-        this.erro.set(err.error?.detail || 'Não foi possível concluir o cadastro.');
-      }
-    });
+   this.api.criar(payload).subscribe({
+  next: () => {
+    sessionStorage.setItem('usuario_email', payload.email);
+    this.carregando.set(false);
+    this.enviado.set(true);
+    this.router.navigate(['/tela-inicial']);
+  },
+  error: (err: HttpErrorResponse) => {
+    this.carregando.set(false);
+    this.erro.set(err.error?.detail || 'Não foi possível concluir o cadastro.');
+  }
+});
   }
 }

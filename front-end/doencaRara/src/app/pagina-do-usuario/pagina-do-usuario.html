@@ -128,7 +128,7 @@
 
           <div class="profile-actions">
             <button type="button" class="btn-outline" (click)="sair()">← Sair</button>
-            <button type="button" class="btn-primary">
+            <button type="button" class="btn-primary" (click)="abrirModalEdicao()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 20h9" />
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
@@ -186,11 +186,6 @@
 
               <div class="info-grid">
                 <div class="info-item">
-                  <span class="info-label">ID</span>
-                  <span class="info-value">{{ usuario()?.id || '—' }}</span>
-                </div>
-
-                <div class="info-item">
                   <span class="info-label">Nome completo</span>
                   <span class="info-value">{{ usuario()?.nome || '—' }}</span>
                 </div>
@@ -198,6 +193,11 @@
                 <div class="info-item">
                   <span class="info-label">E-mail</span>
                   <span class="info-value">{{ usuario()?.email || '—' }}</span>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Telefone</span>
+                  <span class="info-value">{{ usuario()?.telefone || usuario()?.telefone || '—' }}</span>
                 </div>
 
                 <div class="info-item">
@@ -257,6 +257,67 @@
       }
     </main>
   </div>
+
+  <!-- Modal de Edição (Nome, E-mail e Telefone) -->
+  @if (modalEdicaoAberto()) {
+    <div class="modal-backdrop" (click)="fecharModalEdicao()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <h3 class="modal-title">Editar usuário</h3>
+        <p class="modal-message">
+          Altere o nome, o e-mail ou o telefone e clique em salvar.
+        </p>
+
+        <div class="modal-form">
+          <div class="info-item">
+            <label for="nomeModal" class="info-label">Nome</label>
+            <input
+              id="nomeModal"
+              name="nomeModal"
+              type="text"
+              [(ngModel)]="nomeEdicao"
+              placeholder="Nome completo"
+            />
+          </div>
+
+          <div class="info-item">
+            <label for="emailModal" class="info-label">E-mail</label>
+            <input
+              id="emailModal"
+              name="emailModal"
+              type="email"
+              [(ngModel)]="emailEdicao"
+              placeholder="E-mail"
+            />
+          </div>
+
+          <div class="info-item">
+            <label for="telefoneModal" class="info-label">Telefone</label>
+            <input
+              id="telefoneModal"
+              name="telefoneModal"
+              type="tel"
+              [(ngModel)]="telefoneEdicao"
+              placeholder="(00) 00000-0000"
+            />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" (click)="fecharModalEdicao()">
+            Cancelar
+          </button>
+          <button
+            type="button"
+            class="btn-primary"
+            [disabled]="salvando()"
+            (click)="salvarEdicao()"
+          >
+            {{ salvando() ? 'Salvando...' : 'Salvar alterações' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 
   <!-- Pop-up de Confirmação de Exclusão -->
   @if (popupExclusaoAberto()) {

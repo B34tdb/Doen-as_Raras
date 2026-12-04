@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, output, computed, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
 import { UsuarioService } from '../services/usuario';
 import { Usuario } from '../models/usuario';
@@ -35,7 +36,7 @@ export interface AtividadeUsuario {
 @Component({
   selector: 'app-pagina-do-usuario',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './pagina-do-usuario.html',
   styleUrl: './pagina-do-usuario.css'
 })
@@ -49,6 +50,15 @@ export class PaginaDoUsuario implements OnInit {
 
   carregando = signal(true);
   erro = signal<string | null>(null);
+  excluindo = signal(false);
+
+  modalEdicaoAberto = signal(false);
+  editando = signal(false);
+  salvando = signal(false);
+  nomeEdicao = '';
+  emailEdicao = '';
+  telefoneEdicao = '';
+  novaSenha = '';
 
   aoExcluirConta = output<void>();
   popupExclusaoAberto = signal(false);
@@ -95,6 +105,77 @@ export class PaginaDoUsuario implements OnInit {
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
 
+  abrirModalEdicao(): void {
+    const atual = this.usuario();
+    if (!atual) return;
+    this.nomeEdicao = atual.nome;
+    this.emailEdicao = atual.email;
+    this.telefoneEdicao = (atual as any).telefone ?? (atual as any).telelfone ?? '';
+    this.novaSenha = '';
+    this.erro.set(null);
+    this.editando.set(true);
+    this.modalEdicaoAberto.set(true);
+  }
+
+  fecharModalEdicao(): void {
+    this.modalEdicaoAberto.set(false);
+    this.editando.set(false);
+    this.novaSenha = '';
+  }
+
+  iniciarEdicao(): void {
+    this.abrirModalEdicao();
+  }
+
+  cancelarEdicao(): void {
+    this.fecharModalEdicao();
+    this.erro.set(null);
+  }
+
+  salvarEdicao(): void {
+    const atual = this.usuario();
+    if (!atual?.id) return;
+
+    const telefoneLimpo = this.telefoneEdicao.trim();
+
+    this.salvando.set(true);
+    this.erro.set(null);
+
+    const payload: Record<string, unknown> = {
+      nome: this.nomeEdicao.trim(),
+      email: this.emailEdicao.trim(),
+      cpf: (atual as any).cpf ?? '',
+      crm: (atual as any).crm ?? null,
+      telefone: telefoneLimpo,
+      telelfone: telefoneLimpo
+    };
+
+    if (this.novaSenha.trim()) {
+      payload['senha'] = this.novaSenha;
+    }
+
+    this.usuarioService.atualizar(atual.id, payload as any).subscribe({
+      next: () => {
+        this.usuario.set({
+          ...atual,
+          nome: this.nomeEdicao.trim(),
+          email: this.emailEdicao.trim(),
+          telefone: telefoneLimpo,
+          telelfone: telefoneLimpo
+        } as Usuario);
+        sessionStorage.setItem('usuario_email', this.emailEdicao.trim());
+        this.salvando.set(false);
+        this.editando.set(false);
+        this.modalEdicaoAberto.set(false);
+        this.novaSenha = '';
+      },
+      error: () => {
+        this.salvando.set(false);
+        this.erro.set('Erro ao atualizar os dados do usuário.');
+      }
+    });
+  }
+
   abrirPopupExclusao(): void {
     this.popupExclusaoAberto.set(true);
   }
@@ -104,9 +185,30 @@ export class PaginaDoUsuario implements OnInit {
   }
 
   confirmarExclusao(): void {
-    this.aoExcluirConta.emit();
-    this.popupExclusaoAberto.set(false);
-    this.router.navigate(['/tela-inicial']);
+    const atual = this.usuario();
+    if (!atual?.id) {
+      this.erro.set('Não foi possível identificar o usuário para excluir.');
+      return;
+    }
+
+    this.excluindo.set(true);
+    this.erro.set(null);
+
+    this.usuarioService.excluir(atual.id).subscribe({
+      next: () => {
+        this.aoExcluirConta.emit();
+        this.popupExclusaoAberto.set(false);
+        this.excluindo.set(false);
+        sessionStorage.removeItem('access_token');
+        sessionStorage.removeItem('usuario_email');
+        this.router.navigate(['/tela-inicial']);
+      },
+      error: () => {
+        this.excluindo.set(false);
+        this.popupExclusaoAberto.set(false);
+        this.erro.set('Não foi possível excluir a conta.');
+      }
+    });
   }
 
   sair(): void {

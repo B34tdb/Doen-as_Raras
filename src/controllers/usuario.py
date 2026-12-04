@@ -65,17 +65,19 @@ class UsuarioPublico(BaseModel):
     id: str
     nome: str
     email: EmailStr
+    telefone: Optional[str] = None
 
 
 def usuario_publico(linha):
     return {
-        "id": linha["idusuario"],
+        "id": str(linha["idusuario"]),
         "nome": linha["nome"],
         "email": linha["email"],
+        "telefone": linha.get("telefone"),
     }
 
 
-def gerar_hash(senha):
+def gerar_hash(senha: str) -> str:
     return hashlib.sha256(senha.encode()).hexdigest()
 
 
@@ -141,7 +143,8 @@ def cadastrar(dados: Usuario):
     return {
         "id": str(novo_id),
         "nome": dados.nome,
-        "email": dados.email
+        "email": dados.email,
+        "telefone": dados.telefone,
     }
 
 
@@ -193,34 +196,52 @@ def listar_usuario():
             "id": str(u["idusuario"]),
             "nome": u["nome"],
             "email": u["email"],
+            "telefone": u.get("telefone"),
         })
     return lista_usuario
 
 
 @app.put("/usuario/{id_usuario}")
 def atualizar_perfil(id_usuario: int, dados: AtualizarNome):
-    cursor = conexao.cursor()
+    cursor = conexao.cursor(dictionary=True)
 
     cursor.execute(
-        "UPDATE usuario SET nome = %s, email=%s, senha=%s, cpf=%s, crm=%s, telefone=%s WHERE idusuario = %s",
-        (dados.nome, dados.email, gerar_hash(dados.senha), dados.cpf, dados.crm, dados.telefone, id_usuario)
+        "SELECT idusuario, nome, email, senha, cpf, crm, telefone FROM usuario WHERE idusuario = %s",
+        (id_usuario,)
     )
+    atual = cursor.fetchone()
 
-    conexao.commit()
-
-    if cursor.rowcount == 0:
+    if not atual:
         cursor.close()
         raise HTTPException(
             status_code=404,
             detail="Usuário não encontrado"
         )
 
+    nome_final = dados.nome if dados.nome is not None else atual["nome"]
+    email_final = dados.email if dados.email is not None else atual["email"]
+    cpf_final = dados.cpf if dados.cpf is not None else atual["cpf"]
+    crm_final = dados.crm if dados.crm is not None else atual["crm"]
+    telefone_final = dados.telefone if dados.telefone is not None else atual["telefone"]
+
+    if dados.senha and dados.senha.strip():
+        senha_final = gerar_hash(dados.senha)
+    else:
+        senha_final = atual["senha"]
+
+    cursor.execute(
+        "UPDATE usuario SET nome = %s, email = %s, senha = %s, cpf = %s, crm = %s, telefone = %s WHERE idusuario = %s",
+        (nome_final, email_final, senha_final, cpf_final, crm_final, telefone_final, id_usuario)
+    )
+    conexao.commit()
     cursor.close()
 
     return {
         "mensagem": "Usuário atualizado com sucesso",
         "idusuario": id_usuario,
-        "nome": dados.nome
+        "nome": nome_final,
+        "email": email_final,
+        "telefone": telefone_final,
     }
 
 
