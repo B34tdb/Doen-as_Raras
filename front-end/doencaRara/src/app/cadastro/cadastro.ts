@@ -1,52 +1,46 @@
-import { Component, inject, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router, RouterLink } from '@angular/router';
+import { UsuarioService } from '../services/usuario';
 
-export interface DadosCadastro {
-  nome: string;
-  email: string;
-  senha: string;
-  cpf: string;
-  crm: string | null;
-  telelfone: string;
-}
-
-function senhasCoincidem(control: AbstractControl): ValidationErrors | null {
-  const senha = control.get('senha')?.value;
-  const confirmarSenha = control.get('confirmarSenha')?.value;
-  if (!senha || !confirmarSenha) return null;
-  return senha === confirmarSenha ? null : { senhasDiferentes: true };
+function validarSenhasIguais(group: AbstractControl): ValidationErrors | null {
+  const senha = group.get('senha')?.value;
+  const confirmar = group.get('confirmarSenha')?.value;
+  if (!senha || !confirmar) return null;
+  return senha === confirmar ? null : { senhasDiferentes: true };
 }
 
 @Component({
   selector: 'app-cadastro',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './cadastro.html',
   styleUrl: './cadastro.css'
 })
 export class Cadastro {
   private fb = inject(FormBuilder);
+  private api = inject(UsuarioService);
+  private router = inject(Router);
 
-  aoEnviarCadastro = output<DadosCadastro>();
-
+  enviado = signal(false);
+  erro = signal('');
+  carregando = signal(false);
   mostrarSenha = signal(false);
   mostrarConfirmarSenha = signal(false);
-  enviado = signal(false);
 
-  form = this.fb.nonNullable.group(
+  form = this.fb.group(
     {
       nome: ['', [Validators.required, Validators.maxLength(45)]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(45)]],
       cpf: ['', [Validators.required, Validators.maxLength(45)]],
-      crm: ['', [Validators.maxLength(45)]],
+      crm: [''],
       telelfone: ['', [Validators.required, Validators.maxLength(45)]],
       senha: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(450)]],
       confirmarSenha: ['', [Validators.required]],
       aceitaTermos: [false, [Validators.requiredTrue]]
     },
-    { validators: senhasCoincidem }
+    { validators: validarSenhasIguais }
   );
 
   alternarSenha(): void {
@@ -58,22 +52,36 @@ export class Cadastro {
   }
 
   submeter(): void {
-    if (this.form.invalid) {
+    this.erro.set('');
+
+    if (this.form.invalid || this.form.hasError('senhasDiferentes')) {
       this.form.markAllAsTouched();
       return;
     }
 
-    const raw = this.form.getRawValue();
-    const payload: DadosCadastro = {
-      nome: raw.nome.trim(),
-      email: raw.email.trim(),
-      senha: raw.senha,
-      cpf: raw.cpf.trim(),
-      crm: raw.crm.trim() ? raw.crm.trim() : null,
-      telelfone: raw.telelfone.trim()
+    const valor = this.form.getRawValue();
+    const payload = {
+      nome: valor.nome!.trim(),
+      email: valor.email!.trim(),
+      cpf: valor.cpf!.trim(),
+      crm: valor.crm?.trim() ? valor.crm.trim() : null,
+      telefone: valor.telelfone!.trim(),
+      senha: valor.senha!
     };
 
+    this.carregando.set(true);
+
+   this.api.criar(payload).subscribe({
+  next: () => {
+    sessionStorage.setItem('usuario_email', payload.email);
+    this.carregando.set(false);
     this.enviado.set(true);
-    this.aoEnviarCadastro.emit(payload);
+    this.router.navigate(['/tela-inicial']);
+  },
+  error: (err: HttpErrorResponse) => {
+    this.carregando.set(false);
+    this.erro.set(err.error?.detail || 'Não foi possível concluir o cadastro.');
+  }
+});
   }
 }

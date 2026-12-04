@@ -23,7 +23,7 @@
 
       @if (enviado()) {
         <div class="aviso-sucesso">
-          Dados prontos para envio com os campos da tabela de utilizador.
+          Cadastro realizado com sucesso!
         </div>
       }
 
@@ -154,8 +154,12 @@
           <span class="erro-campo">É necessário aceitar os termos para concluir o cadastro.</span>
         }
 
-        <button type="submit" class="btn-cadastrar">
-          <span>Criar conta</span>
+        @if (erro()) {
+          <span class="erro-campo">{{ erro() }}</span>
+        }
+
+        <button type="submit" class="btn-cadastrar" [disabled]="carregando()">
+          <span>{{ carregando() ? 'Enviando...' : 'Criar conta' }}</span>
           <span class="icone-seta">→</span>
         </button>
       </form>
