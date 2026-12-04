@@ -1,7 +1,8 @@
-import { Component,inject, output, computed, input, signal } from '@angular/core';
+import { Component, OnInit, inject, output, computed, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
-import { Router } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+import { UsuarioService } from '../services/usuario';
+import { Usuario } from '../models/usuario';
 
 export interface UsuarioPerfil {
   id: string;
@@ -38,19 +39,23 @@ export interface AtividadeUsuario {
   templateUrl: './pagina-do-usuario.html',
   styleUrl: './pagina-do-usuario.css'
 })
-export class PaginaDoUsuario {
-  // Você pode passar via [@Input() / input()] de um componente pai ou atualizar os signals direto no serviço/API
-  usuario = input<UsuarioPerfil | null>(null);
+export class PaginaDoUsuario implements OnInit {
+  private router = inject(Router);
+  private usuarioService = inject(UsuarioService);
+
+  usuario = signal<Usuario | null>(null);
   usuarioLogado = input<UsuarioLogadoResumo | null>(null);
   atividades = input<AtividadeUsuario[]>([]);
-private router = inject(Router);
 
-aoExcluirConta = output<void>();
-popupExclusaoAberto = signal(false);
+  carregando = signal(true);
+  erro = signal<string | null>(null);
+
+  aoExcluirConta = output<void>();
+  popupExclusaoAberto = signal(false);
   abaAtiva = signal<'visao-geral' | 'acessos' | 'atividade'>('visao-geral');
 
   iniciaisUsuario = computed(() => {
-    const nome = this.usuario()?.nomeCompleto?.trim();
+    const nome = this.usuario()?.nome?.trim();
     if (!nome) return '--';
     return this.gerarIniciais(nome);
   });
@@ -60,6 +65,25 @@ popupExclusaoAberto = signal(false);
     if (!nome) return '--';
     return this.gerarIniciais(nome);
   });
+
+  ngOnInit(): void {
+    const emailSalvo = sessionStorage.getItem('usuario_email');
+
+    this.usuarioService.listarUsuarios().subscribe({
+      next: (lista: Usuario[]) => {
+        const encontrado = lista.find((u) => u.email === emailSalvo) ?? null;
+        this.usuario.set(encontrado);
+        this.carregando.set(false);
+        if (!encontrado) {
+          this.erro.set('Usuário não encontrado.');
+        }
+      },
+      error: () => {
+        this.carregando.set(false);
+        this.erro.set('Erro ao carregar dados do usuário.');
+      }
+    });
+  }
 
   selecionarAba(aba: 'visao-geral' | 'acessos' | 'atividade'): void {
     this.abaAtiva.set(aba);
@@ -71,23 +95,23 @@ popupExclusaoAberto = signal(false);
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
 
+  abrirPopupExclusao(): void {
+    this.popupExclusaoAberto.set(true);
+  }
 
+  fecharPopupExclusao(): void {
+    this.popupExclusaoAberto.set(false);
+  }
 
-// Dentro da classe PaginaDoUsuario:
+  confirmarExclusao(): void {
+    this.aoExcluirConta.emit();
+    this.popupExclusaoAberto.set(false);
+    this.router.navigate(['/tela-inicial']);
+  }
 
-
-abrirPopupExclusao(): void {
-  this.popupExclusaoAberto.set(true);
-}
-
-fecharPopupExclusao(): void {
-  this.popupExclusaoAberto.set(false);
-}
-
-confirmarExclusao(): void {
-  this.aoExcluirConta.emit();
-  this.popupExclusaoAberto.set(false);
-  this.router.navigate(['/tela-inicial']);
-} 
-
+  sair(): void {
+    sessionStorage.removeItem('access_token');
+    sessionStorage.removeItem('usuario_email');
+    this.router.navigate(['/tela-inicial']);
+  }
 }

@@ -102,211 +102,159 @@
     <main class="content-area">
       <span class="section-kicker">USUÁRIOS / PERFIL</span>
 
-      <!-- Cabeçalho do Perfil -->
-      <div class="profile-header">
-        <div class="profile-identity">
-          <div class="avatar-large">{{ iniciaisUsuario() }}</div>
-          <div>
-            <div class="name-row">
-              <h1>{{ usuario()?.nomeCompleto || '—' }}</h1>
-
-              @if (usuario()?.status === 'ativo') {
+      @if (carregando()) {
+        <p class="empty-state">Carregando dados do usuário...</p>
+      } @else if (erro()) {
+        <p class="empty-state">{{ erro() }}</p>
+      } @else {
+        <!-- Cabeçalho do Perfil -->
+        <div class="profile-header">
+          <div class="profile-identity">
+            <div class="avatar-large">{{ iniciaisUsuario() }}</div>
+            <div>
+              <div class="name-row">
+                <h1>{{ usuario()?.nome || '—' }}</h1>
                 <span class="status-badge">
                   <span class="status-dot"></span>
                   Ativo
                 </span>
-              } @else if (usuario()?.status === 'inativo') {
-                <span class="status-badge status-inactive">
-                  <span class="status-dot"></span>
-                  Inativo
-                </span>
-              } @else if (usuario()?.status === 'pendente') {
-                <span class="status-badge status-pending">
-                  <span class="status-dot"></span>
-                  Pendente
-                </span>
-              }
-            </div>
+              </div>
 
-            <p class="role-subtitle">
-              {{ usuario()?.cargo || '—' }}
-              @if (usuario()?.equipe) {
-                · {{ usuario()?.equipe }}
-              }
-            </p>
+              <p class="role-subtitle">
+                {{ usuario()?.email || '—' }}
+              </p>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" class="btn-outline" (click)="sair()">← Sair</button>
+            <button type="button" class="btn-primary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Editar usuário</span>
+            </button>
+            <button type="button" class="btn-danger" (click)="abrirPopupExclusao()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg>
+              <span>Excluir conta</span>
+            </button>
           </div>
         </div>
 
-        <div class="profile-actions">
-          <a routerLink="/" class="btn-outline">← Voltar</a>
-          <button type="button" class="btn-primary">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-            </svg>
-            <span>Editar usuário</span>
+        <!-- Abas de Navegação -->
+        <div class="tabs-bar">
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="abaAtiva() === 'visao-geral'"
+            (click)="selecionarAba('visao-geral')"
+          >
+            Visão geral
           </button>
-          <button type="button" class="btn-danger" (click)="abrirPopupExclusao()">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="3 6 5 6 21 6" />
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-              <path d="M10 11v6" />
-              <path d="M14 11v6" />
-              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-            </svg>
-            <span>Excluir conta</span>
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="abaAtiva() === 'acessos'"
+            (click)="selecionarAba('acessos')"
+          >
+            Acessos
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            [class.active]="abaAtiva() === 'atividade'"
+            (click)="selecionarAba('atividade')"
+          >
+            Atividade
           </button>
         </div>
-      </div>
 
-      <!-- Abas de Navegação -->
-      <div class="tabs-bar">
-        <button
-          type="button"
-          class="tab-btn"
-          [class.active]="abaAtiva() === 'visao-geral'"
-          (click)="selecionarAba('visao-geral')"
-        >
-          Visão geral
-        </button>
-        <button
-          type="button"
-          class="tab-btn"
-          [class.active]="abaAtiva() === 'acessos'"
-          (click)="selecionarAba('acessos')"
-        >
-          Acessos
-        </button>
-        <button
-          type="button"
-          class="tab-btn"
-          [class.active]="abaAtiva() === 'atividade'"
-          (click)="selecionarAba('atividade')"
-        >
-          Atividade
-        </button>
-      </div>
+        <!-- Grid de Cartões -->
+        <div class="cards-layout">
+          <!-- Coluna Esquerda (Informações + Permissões) -->
+          <div class="left-column">
+            <!-- Cartão Informações do Usuário -->
+            <section class="card">
+              <h2 class="card-title">Informações do usuário</h2>
 
-      <!-- Grid de Cartões -->
-      <div class="cards-layout">
-        <!-- Coluna Esquerda (Informações + Permissões) -->
-        <div class="left-column">
-          <!-- Cartão Informações do Usuário -->
-          <section class="card">
-            <h2 class="card-title">Informações do usuário</h2>
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">ID</span>
+                  <span class="info-value">{{ usuario()?.id || '—' }}</span>
+                </div>
 
-            <div class="info-grid">
-              <div class="info-item">
-                <span class="info-label">Nome completo</span>
-                <span class="info-value">{{ usuario()?.nomeCompleto || '—' }}</span>
+                <div class="info-item">
+                  <span class="info-label">Nome completo</span>
+                  <span class="info-value">{{ usuario()?.nome || '—' }}</span>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">E-mail</span>
+                  <span class="info-value">{{ usuario()?.email || '—' }}</span>
+                </div>
+
+                <div class="info-item">
+                  <span class="info-label">Status</span>
+                  <span class="info-value">Autenticado</span>
+                </div>
               </div>
+            </section>
 
-              <div class="info-item">
-                <span class="info-label">E-mail corporativo</span>
-                <span class="info-value">{{ usuario()?.email || '—' }}</span>
-              </div>
+            <!-- Cartão Permissões de Acesso -->
+            <section class="card">
+              <h2 class="card-title">Permissões de acesso</h2>
 
-              <div class="info-item">
-                <span class="info-label">Cargo</span>
-                <span class="info-value">{{ usuario()?.cargo || '—' }}</span>
-              </div>
-
-              <div class="info-item">
-                <span class="info-label">Equipe</span>
-                <span class="info-value">{{ usuario()?.equipe || '—' }}</span>
-              </div>
-
-              <div class="info-item">
-                <span class="info-label">Telefone</span>
-                <span class="info-value">{{ usuario()?.telefone || '—' }}</span>
-              </div>
-
-              <div class="info-item">
-                <span class="info-label">Localização</span>
-                <span class="info-value">{{ usuario()?.localizacao || '—' }}</span>
-              </div>
-
-              <div class="info-item">
-                <span class="info-label">Data de cadastro</span>
-                <span class="info-value">{{ usuario()?.dataCadastro || '—' }}</span>
-              </div>
-
-              <div class="info-item">
-                <span class="info-label">Último acesso</span>
-                <span class="info-value">{{ usuario()?.ultimoAcesso || '—' }}</span>
-              </div>
-            </div>
-          </section>
-
-          <!-- Cartão Permissões de Acesso -->
-          <section class="card">
-            <h2 class="card-title">Permissões de acesso</h2>
-
-            <div class="permissions-list">
-              <div class="permission-row">
-                <span class="perm-label">Perfil atribuído</span>
-                <span class="perm-value">{{ usuario()?.perfilAcesso || '—' }}</span>
-              </div>
-
-              <div class="permission-row">
-                <span class="perm-label">Acesso ao painel</span>
-                @if (usuario()?.acessoPainelPermitido === true) {
+              <div class="permissions-list">
+                <div class="permission-row">
+                  <span class="perm-label">Acesso ao painel</span>
                   <span class="perm-value perm-green">Permitido</span>
-                } @else if (usuario()?.acessoPainelPermitido === false) {
-                  <span class="perm-value perm-denied">Bloqueado</span>
-                } @else {
-                  <span class="perm-value">—</span>
-                }
+                </div>
               </div>
+            </section>
+          </div>
 
-              <div class="permission-row">
-                <span class="perm-label">Autenticação em duas etapas</span>
-                @if (usuario()?.autenticacaoDuasEtapas === true) {
-                  <span class="perm-value">Ativada</span>
-                } @else if (usuario()?.autenticacaoDuasEtapas === false) {
-                  <span class="perm-value">Desativada</span>
-                } @else {
-                  <span class="perm-value">—</span>
-                }
-              </div>
-            </div>
-          </section>
-        </div>
+          <!-- Coluna Direita (Atividade Recente) -->
+          <div class="right-column">
+            <section class="card activity-card">
+              <h2 class="card-title">Atividade recente</h2>
 
-        <!-- Coluna Direita (Atividade Recente) -->
-        <div class="right-column">
-          <section class="card activity-card">
-            <h2 class="card-title">Atividade recente</h2>
-
-            @if (atividades().length > 0) {
-              <div class="timeline">
-                @for (item of atividades(); track item.id) {
-                  <div class="timeline-item">
-                    <div
-                      class="timeline-marker"
-                      [class.marker-pink]="item.cor === 'pink'"
-                      [class.marker-purple]="item.cor === 'purple'"
-                      [class.marker-green]="item.cor === 'green'"
-                    >
-                      <span></span>
+              @if (atividades().length > 0) {
+                <div class="timeline">
+                  @for (item of atividades(); track item.id) {
+                    <div class="timeline-item">
+                      <div
+                        class="timeline-marker"
+                        [class.marker-pink]="item.cor === 'pink'"
+                        [class.marker-purple]="item.cor === 'purple'"
+                        [class.marker-green]="item.cor === 'green'"
+                      >
+                        <span></span>
+                      </div>
+                      <div class="timeline-content">
+                        <p class="timeline-title">{{ item.titulo }}</p>
+                        <span class="timeline-time">{{ item.horario }}</span>
+                      </div>
                     </div>
-                    <div class="timeline-content">
-                      <p class="timeline-title">{{ item.titulo }}</p>
-                      <span class="timeline-time">{{ item.horario }}</span>
-                    </div>
-                  </div>
-                }
-              </div>
-            } @else {
-              <p class="empty-state">Nenhuma atividade carregada no momento.</p>
-            }
+                  }
+                </div>
+              } @else {
+                <p class="empty-state">Nenhuma atividade carregada no momento.</p>
+              }
 
-            <button type="button" class="btn-soft-pink">
-              Ver todas as atividades →
-            </button>
-          </section>
+              <button type="button" class="btn-soft-pink">
+                Ver todas as atividades →
+              </button>
+            </section>
+          </div>
         </div>
-      </div>
+      }
     </main>
   </div>
 
